@@ -1,0 +1,8 @@
+{
+  "name": "To-Do List Ko",
+  "short_name": "To-Do",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f4f9",
+  "theme_color": "#2563eb"
+}

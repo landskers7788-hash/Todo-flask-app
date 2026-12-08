@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aking To-Do App</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            color: #1e293b;
+            margin: 0;
+            padding: 40px 16px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: #0f172a;
+        }
+
+        .counter {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        button {
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        li:hover {
+            background: #f1f5f9;
+        }
+
+        .task-text {
+            word-break: break-word;
+            font-size: 0.98rem;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-action {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 7px;
+            transition: opacity 0.2s, background 0.2s;
+        }
+
+        .btn-toggle {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .btn-toggle:hover {
+            background: #bfdbfe;
+        }
+
+        .btn-delete {
+            color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+        }
+
+        .empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 24px 0;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>To-Do List Ko</h1>
+            {% set done_count = mga_gawain | selectattr('done') | list | length %}
+            <span class="counter">{{ done_count }} / {{ mga_gawain | length }} tapos</span>
+        </div>
+
+        <form method="POST">
+            <input type="text" name="gawain" placeholder="Magdagdag ng gawain..." required>
+            <button type="submit">Idagdag</button>
+        </form>
+
+        <ul>
+            {% if mga_gawain %}
+                {% for item in mga_gawain %}
+                    <li>
+                        <span class="task-text {{ 'done' if item.done else '' }}">{{ item.text }}</span>
+                        <div class="actions">
+                            <a href="/toggle/{{ loop.index0 }}" class="btn-action btn-toggle">
+                                {{ 'Ibalik' if item.done else 'Tapos' }}
+                            </a>
+                            <a href="/delete/{{ loop.index0 }}" class="btn-action btn-delete">
+                                Burahin
+                            </a>
+                        </div>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <p class="empty">Wala pang nakalistang gawain. Magdagdag na sa itaas!</p>
+            {% endif %}
+        </ul>
+    </div>
+</body>
+</html>
